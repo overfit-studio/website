@@ -28,7 +28,7 @@
       '<div style="text-align:right"><div class="k">PAR ' + par + '</div><div class="stars">' + stars + '</div></div></div>';
   }
   function head(l, r) { return '<div class="g-hud"><span>' + l + '</span><span>' + r + '</span></div>'; }
-  var wrap = function (inner) { return '<div class="g-bg"></div>' + inner + '<div class="g-vig"></div>'; };
+  var wrap = function (inner) { return '<div class="g-bg"></div><div class="inner">' + inner + '</div><div class="g-vig"></div>'; };
 
   function arrow(x, y, ang, col, op, s) {
     return '<g transform="translate(' + x + ' ' + y + ') rotate(' + ang + ')" opacity="' + op + '"><path d="M0 -' + s + ' L' + s * .7 + ' ' + s * .55 + ' L0 ' + s * .2 + ' L-' + s * .7 + ' ' + s * .55 + ' Z" fill="' + col + '"/></g>';
@@ -59,14 +59,19 @@
 
   var S = {
     menu: function () {
-      var rows = [['movement', 'MOVEMENT', 'Find the odd arrow', C.cy], ['shapes', 'SHAPES', 'Continue the sequence', C.mg], ['corners', 'CORNERS', 'Where will it land?', C.te], ['numbers', 'NUMBERS', 'Crack the pattern', C.pu]];
-      var h = '';
-      rows.forEach(function (r, i) {
-        h += '<div class="g-menu-btn" style="top:' + (640 + i * 230) + 'px">' + ICON[r[0]] + '<div>' + r[1] + '<small>' + r[2] + '</small></div></div>';
-      });
-      return wrap(head('predict.next', '★ 24/36') +
-        '<div class="g-title" style="top:300px">predict<span style="color:#00f0ff">.next</span></div><div class="g-sub">READ THE PATTERN · BEAT THE CLOCK</div>' + h +
-        '<div style="position:absolute;left:0;right:0;top:1650px;text-align:center;font:500 32px var(--mono);color:#a6dce5;letter-spacing:.14em">4 MODES · 36 LEVELS EACH</div>');
+      var cw = 468, cats = window.SITE_CATS || [], h = '';
+      cats.forEach(function (c, i) { h += '<div class="slot" data-cat="' + c + '" style="position:absolute;left:' + (60 + (i % 2) * (cw + 24)) + 'px;top:' + (470 + Math.floor(i / 2) * 564) + 'px;width:468px;height:540px"></div>'; });
+      var by = 1614;
+      function btn(x, label, ic) { return '<div class="g-solid" style="left:' + x + 'px;top:' + by + 'px;width:' + cw + 'px"><span class="ico">' + ic + '</span>' + label + '</div>'; }
+      var pod = '<svg viewBox="0 0 52 52" width="52" height="52"><rect x="2" y="26" width="14" height="20" fill="#04141a" opacity=".7"/><rect x="19" y="12" width="14" height="34" fill="#04141a"/><rect x="36" y="32" width="14" height="14" fill="#04141a" opacity=".5"/></svg>';
+      var gear = '<svg viewBox="0 0 52 52" width="52" height="52" fill="none" stroke="#04141a" stroke-linecap="round"><circle cx="26" cy="26" r="15" stroke-width="6"/><circle cx="26" cy="26" r="5" fill="#04141a" stroke="none"/><path d="M26 3v8M26 41v8M3 26h8M41 26h8M10 10l6 6M36 36l6 6M42 10l-6 6M16 36l-6 6" stroke-width="7"/></svg>';
+      var dots = ''; for (var i = 0; i < 16; i++) dots += '<i style="animation-delay:' + (i * .5) + 's"></i>';
+      return wrap('<div class="g-hud" style="top:118px;font-size:26px;opacity:.72"><span style="margin-left:30px">MENU</span><span style="margin-right:30px">v0.9</span></div>' +
+        '<div class="g-logo"><span>predict</span><span style="color:#FFE11A">.next</span><b class="caret"></b></div>' +
+        '<div class="g-hud" style="top:372px;justify-content:center;font-size:24px;opacity:.72">4 MODES  ·  36 LEVELS EACH  ·  BEAT THE CLOCK</div>' + h +
+        btn(60, 'LEADERBOARD', pod) + btn(60 + cw + 24, 'SETTINGS', gear) +
+        '<div class="g-dots" style="top:' + (by + 160) + 'px">' + dots + '</div>' +
+        '<div class="g-hud" style="top:' + (by + 157) + 'px;font-size:26px;opacity:.72"><span style="margin-left:30px">overfit.studio</span></div>');
     },
     movement: function () {
       return wrap(head('MOVEMENT', 'LVL 07') + '<div class="g-title">Where does it go?</div><div class="g-sub">PICK THE COUNT OF ↗ ARROWS</div>' +
@@ -120,16 +125,25 @@
   function fit(ph) {
     var scr = ph.querySelector('.scr'), st = ph.querySelector('.stage');
     if (!scr || !st) return;
-    st.style.transform = 'scale(' + (scr.clientWidth / 1080) + ')';
+    var k = scr.clientWidth / 1080;
+    st.style.transform = 'translateY(' + ((scr.clientHeight - 2348 * k) / 2) + 'px) scale(' + k + ')';
+  }
+  var SHOT = { menu: 1, movement: 1, shapes: 1, corners: 1, numbers: 1, results: 1 };
+  function frame(ph, key) {
+    ph.innerHTML = '<i class="bt a"></i><i class="bt v1"></i><i class="bt v2"></i><i class="bt p"></i><i class="bt c"></i><div class="scr"><div class="stage">' + S[key]() + '</div><div class="shine"></div></div>';
+    ph.querySelectorAll('.slot').forEach(function (sl) { if (window.SITE_CARD) sl.appendChild(window.SITE_CARD(sl.getAttribute('data-cat'))); });
+    fit(ph);
+    // real in-game screenshot wins when one is deployed as shot-<screen>.png
+    var im = new Image();
+    im.onload = function () {
+      var sc = ph.querySelector('.scr');
+      if (sc) { sc.innerHTML = '<img class="real" alt="" src="' + im.src + '"><div class="shine"></div>'; }
+    };
+    im.src = 'shot-' + key + '.png';
   }
   function build() {
     var list = document.querySelectorAll('.ph[data-screen]');
-    list.forEach(function (ph) {
-      var k = ph.getAttribute('data-screen');
-      if (!S[k]) return;
-      ph.innerHTML = '<div class="scr"><div class="stage">' + S[k]() + '</div><div class="shine"></div></div>';
-      fit(ph);
-    });
+    list.forEach(function (ph) { var k = ph.getAttribute('data-screen'); if (S[k]) frame(ph, k); });
     var rs = function () { list.forEach(fit); };
     window.addEventListener('resize', rs);
     if (window.ResizeObserver) { var ro = new ResizeObserver(rs); list.forEach(function (p) { ro.observe(p); }); }

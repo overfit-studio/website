@@ -31,3 +31,10 @@
   // icons
   d.querySelectorAll('[data-icon]').forEach(function (e) { if (window.SITE_ICONS) e.innerHTML = window.SITE_ICONS[e.getAttribute('data-icon')] || ''; });
 })();
+(function(){
+  var ws=document.querySelectorAll('.cwrap[data-cat]');
+  if(!ws.length||!window.SITE_CARD)return;
+  ws.forEach(function(w){var c=window.SITE_CARD(w.getAttribute('data-cat'));w.insertBefore(c,w.firstChild);
+    var f=function(){c.style.transform='scale('+(w.clientWidth/468)+')'};f();
+    if(window.ResizeObserver)new ResizeObserver(f).observe(w);else addEventListener('resize',f);});
+})();
