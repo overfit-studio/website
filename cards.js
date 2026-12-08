@@ -10,7 +10,7 @@
     corners: 'which corner does it reach',
     numbers: 'find the next number'
   };
-  var SAMPLE = { movement: ['LEVEL 7 / 36', '14 / 108'], shapes: ['LEVEL 12 / 36', '21 / 108'], corners: ['LEVEL 3 / 36', '6 / 108'], numbers: ['LEVEL 21 / 36', '33 / 108'] };
+  var SAMPLE = { movement: ['LEVEL 1 / 100', '0 / 300'], shapes: ['LEVEL 1 / 100', '0 / 300'], corners: ['LEVEL 1 / 100', '0 / 300'], numbers: ['LEVEL 1 / 100', '0 / 300'] };
   var PW = 428, PH = 237.6, RES = 1.6;
 
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
