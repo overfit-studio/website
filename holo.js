@@ -113,12 +113,19 @@
   };
   img.src = 'foil.jpg';
 
-  function resize() {
-    var w = Math.max(240, Math.round(innerWidth * RES)), h = Math.max(240, Math.round(innerHeight * RES));
+  var mobile = matchMedia('(hover: none), (max-width: 700px)').matches;
+  if (mobile) RES = 0.3;
+  var lastW = 0, lastH = 0;
+  function resize(force) {
+    // mobile browsers fire resize while the address bar slides in/out: ignore small height changes
+    var cw = innerWidth, ch = Math.max(innerHeight, (screen && screen.height) || 0);
+    if (!force && cw === lastW && Math.abs(ch - lastH) < 160) return;
+    lastW = cw; lastH = ch;
+    var w = Math.max(200, Math.round(cw * RES)), h = Math.max(200, Math.round(ch * RES));
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     gl.viewport(0, 0, w, h);
     gl.uniform2f(U.u_res, w, h);
-    gl.uniform1f(U.u_zoom, innerWidth < 700 ? 0.7 : ZOOM);
+    gl.uniform1f(U.u_zoom, cw < 700 ? 0.7 : ZOOM);
   }
   function draw(t) {
     last = t;
@@ -126,12 +133,18 @@
     gl.uniform1f(U.u_scroll, scrollY * DRIFT * RES);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  resize();
-  addEventListener('resize', function () { resize(); if (reduce) draw(last); });
+  resize(true);
+  addEventListener('resize', function () { resize(false); if (reduce) draw(last); });
   root.classList.add('gl');
   if (reduce) { addEventListener('scroll', function () { draw(last); }, { passive: true }); draw(.3); return; }
   var run = true, t0 = performance.now();
-  function frame(now) { if (!run) return; draw((Math.max(0, now - t0) / 1000 % 15) / 15); requestAnimationFrame(frame); }
+  var skip = 0;
+  function frame(now) {
+    if (!run) return;
+    requestAnimationFrame(frame);
+    if (mobile && (skip ^= 1)) return; // ~30 fps on phones
+    draw((Math.max(0, now - t0) / 1000 % 15) / 15);
+  }
   document.addEventListener('visibilitychange', function () { run = !document.hidden; if (run) requestAnimationFrame(frame); });
   requestAnimationFrame(frame);
 })();
