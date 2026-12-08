@@ -1,40 +1,24 @@
 (function () {
   var d = document, root = d.documentElement;
-  function $(s, c) { return (c || d).querySelector(s); }
-  var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
-  var lb = $('#lang');
+  var yr = d.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
+  var lb = d.getElementById('lang');
   if (lb) lb.addEventListener('click', function () {
     var l = root.lang === 'tr' ? 'en' : 'tr';
     root.lang = l;
     try { localStorage.setItem('lang', l); } catch (e) {}
   });
-  // platform switch
-  var seg = $('.seg');
-  if (seg) {
-    var set = function (p) {
-      d.body.setAttribute('data-p', p);
-      seg.setAttribute('data-p', p);
-      seg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-p') === p ? 'true' : 'false'); });
-      try { localStorage.setItem('plat', p); } catch (e) {}
-    };
-    seg.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-p')); }); });
-    var p = 'mobile';
-    try { p = localStorage.getItem('plat') || p; } catch (e) {}
-    set(p === 'pc' ? 'pc' : 'mobile');
-  }
-  // reveal
-  var els = d.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
-    els.forEach(function (e) { io.observe(e); });
-  } else els.forEach(function (e) { e.classList.add('in'); });
-  // icons
-  d.querySelectorAll('[data-icon]').forEach(function (e) { if (window.SITE_ICONS) e.innerHTML = window.SITE_ICONS[e.getAttribute('data-icon')] || ''; });
-})();
-(function(){
-  var ws=document.querySelectorAll('.cwrap[data-cat]');
-  if(!ws.length||!window.SITE_CARD)return;
-  ws.forEach(function(w){var c=window.SITE_CARD(w.getAttribute('data-cat'));w.insertBefore(c,w.firstChild);
-    var f=function(){c.style.transform='scale('+(w.clientWidth/468)+')'};f();
-    if(window.ResizeObserver)new ResizeObserver(f).observe(w);else addEventListener('resize',f);});
+  // game menu cards: render at the game's 468x540 and scale to the column
+  d.querySelectorAll('.cwrap[data-cat]').forEach(function (w) {
+    if (!window.SITE_CARD) return;
+    var c = window.SITE_CARD(w.getAttribute('data-cat'));
+    w.appendChild(c);
+    var f = function () { c.style.transform = 'scale(' + (w.clientWidth / 468) + ')'; };
+    f();
+    if (window.ResizeObserver) new ResizeObserver(f).observe(w); else addEventListener('resize', f);
+  });
+  // the one entrance: the deck fans out from a stack once the screenshots are in
+  var decks = d.querySelectorAll('.deck.stack');
+  var fan = function () { decks.forEach(function (k) { k.classList.remove('stack'); }); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) fan();
+  else addEventListener('load', function () { setTimeout(fan, 250); });
 })();

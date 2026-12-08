@@ -3,56 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>overfit.studio — Mobile</title>
-<meta name="description" content="overfit.studio mobil oyunlar / mobile games.">
+<title>overfit.studio</title>
+<meta name="description" content="overfit.studio telefon için kısa bulmaca oyunları yapar. / overfit.studio makes short puzzle games for your phone.">
 <meta name="theme-color" content="#050b27">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="SpaceGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="preload" href="sg-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=5">
 <script>(function(){try{var l=localStorage.getItem('lang');if(!l){l=(navigator.language||'tr').toLowerCase().indexOf('tr')===0?'tr':'en'}document.documentElement.lang=l}catch(e){}})();</script>
 </head>
-<body data-p="mobile">
+<body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <nav><div class="wrap">
-<a class="logo" href="index.html">overfit<b>.</b><i>studio</i></a>
+<a class="logo" href="index.html">overfit<span>.studio</span></a>
 <div class="nav-r">
-<a class="plat on" href="index.html"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Mobile</a>
-<a class="plat " href="pc.html"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>PC</a>
-<button class="lang" id="lang" type="button" aria-label="Language">TR / EN</button>
+<div class="seg"><a href="index.html" aria-current="page"><span class="tr">Mobil</span><span class="en">Mobile</span></a><a href="pc.html">PC</a></div>
+<button class="lang" id="lang" type="button"><span class="tr" lang="en">EN</span><span class="en" lang="tr">TR</span></button>
 </div></div></nav>
 
-<main>
-<header class="hero wrap">
-<div class="eyebrow">overfit.studio · Mobile</div>
-<h1><span class="tr">Örüntüyü <span class="grad">oku.</span><br>Saati yen.</span><span class="en">Read the pattern.<br><span class="grad">Beat the clock.</span></span></h1>
-<p class="sub"><span class="tr">overfit, kısa ve keskin oyunlar yapan küçük bir stüdyo. Hesap yok, zorla reklam yok — sadece sen ve saniyeler.</span><span class="en">overfit is a small studio making short, sharp games. No accounts, no forced ads — just you and the seconds.</span></p>
-</header>
-<div class="wrap" id="games"><div class="eyebrow" style="margin:34px 0 16px"><span class="tr">OYUNLAR</span><span class="en">GAMES</span></div>
-<a class="glass bigh rv" href="predict-next.html" style="color:var(--ink)">
-<div style="max-width:430px"><span class="badge"><span class="tr">ÇOK YAKINDA IOS VE ANDROID</span><span class="en">COMING SOON TO IOS AND ANDROID</span></span>
-<h2 style="font-size:clamp(44px,6vw,72px);margin:16px 0 10px;white-space:nowrap">predict<span class="yel">.next</span><span class="caret"></span></h2>
-<p style="color:#cfe9ee"><span class="tr">Dört modda örüntüyü bul: toplam 400 bölüm, her modda 100. Kolaydan uzmana dört zorluk, her bölümde saatle yarış.</span><span class="en">Find the pattern in four modes: 400 levels in total, 100 per mode. Four difficulty tiers from easy to expert, racing the clock on every level.</span></p>
-<div class="cta"><span class="btn pri"><span class="tr">Oyuna göz at →</span><span class="en">Explore the game →</span></span></div></div>
-<div class="art"><div class="deck sm"><div class="ph " data-shot="menu" data-alt="predict.next"></div><div class="ph " data-shot="movement" data-alt="predict.next"></div><div class="ph " data-shot="shapes" data-alt="predict.next"></div><div class="ph " data-shot="corners" data-alt="predict.next"></div><div class="ph " data-shot="numbers" data-alt="predict.next"></div><div class="ph " data-shot="results" data-alt="predict.next"></div><div class="ph " data-shot="levels" data-alt="predict.next"></div></div></div>
-</a></div>
+<main class="wrap">
+<section class="intro">
+<h1><span class="tr">Telefon için kısa bulmaca oyunları yapıyoruz.</span><span class="en">We make short puzzle games for your phone.</span></h1>
+<p><span class="tr">Hesap açmak yok, zorla izletilen reklam yok. İlk oyunumuz predict.next, yakında App Store ve Google Play’de.</span><span class="en">No sign-up, no forced ads. Our first game, predict.next, is coming soon to the App Store and Google Play.</span></p>
+</section>
 
-<section class="wrap"><div class="sec-h rv"><div class="eyebrow"><span class="tr">YAKLAŞIMIMIZ</span><span class="en">HOW WE BUILD</span></div>
-<h2><span class="tr">Kısa. Adil. Keskin.</span><span class="en">Short. Fair. Sharp.</span></h2></div>
-<div class="cols">
-<div class="glass tile rv"><div class="num">01</div><h3><span class="tr">Hesap yok</span><span class="en">No accounts</span></h3><p><span class="tr">İsim ya da e-posta istemeyiz. Veriler anonim.</span><span class="en">No name or email. Data stays anonymous.</span></p></div>
-<div class="glass tile rv"><div class="num">02</div><h3><span class="tr">Zorla reklam yok</span><span class="en">No forced ads</span></h3><p><span class="tr">Ödüllü reklam yalnızca sen seçersen çıkar.</span><span class="en">Rewarded ads only appear if you pick them.</span></p></div>
-<div class="glass tile rv"><div class="num">03</div><h3><span class="tr">Adil zorluk</span><span class="en">Fair difficulty</span></h3><p><span class="tr">Anonim oynanış verisiyle dengeyi sürekli ayarlarız.</span><span class="en">We keep tuning balance from anonymous play data.</span></p></div>
-</div></section>
+<a class="feature" href="predict-next.html">
+<div>
+<h2>predict<span class="yel">.next</span><span class="caret" aria-hidden="true"></span></h2>
+<p><span class="tr">Dört modda örüntüyü fark et ve saate karşı doğru cevabı seç. 400 bölüm, kolaydan uzmana.</span><span class="en">Spot the pattern across four modes and pick the right answer against the clock. 400 levels, easy to expert.</span></p>
+<span class="btn pri"><span class="tr">Oyunu incele</span><span class="en">See the game</span></span>
+</div>
+<div><div class="deck stack sm" role="img" aria-label="predict.next screenshots"><div class="ph " data-shot="menu" data-alt="Menü"></div><div class="ph " data-shot="movement" data-alt="Movement"></div><div class="ph " data-shot="shapes" data-alt="Shapes"></div><div class="ph " data-shot="corners" data-alt="Corners"></div><div class="ph " data-shot="numbers" data-alt="Numbers"></div><div class="ph " data-shot="results" data-alt="Results"></div><div class="ph " data-shot="levels" data-alt="Levels"></div></div></div>
+</a>
+
+<section class="studio">
+<h2><span class="tr">İki şeye önem veriyoruz: adil zorluk ve sana saygı.</span><span class="en">We care about two things: fair difficulty and respecting your time.</span></h2>
+<div>
+<p><span class="tr">Oyunlarımızda isim ya da e-posta istemiyoruz. Bölümlerin zorluğunu anonim oynanış verisine bakarak ayarlıyoruz. Reklam izlemek her zaman senin seçimin.</span><span class="en">Our games never ask for your name or email. We tune level difficulty from anonymous play data. Watching an ad is always your choice.</span></p>
+<p><span class="tr">Bir sorun, fikir ya da iş birliği için yaz: </span><span class="en">For bugs, ideas or collaborations, write to </span><a href="mailto:studio.overfit@gmail.com">studio.overfit@gmail.com</a></p>
+</div>
+</section>
 </main>
 
 <footer><div class="wrap">
-<div class="f-l"><span>© <span id="yr">2026</span> overfit.studio</span><a href="privacy.html"><span class="tr">Gizlilik Politikası</span><span class="en">Privacy Policy</span></a><a href="mailto:studio.overfit@gmail.com">studio.overfit@gmail.com</a></div>
-<div><span class="tr">Reklamlar yalnızca sen istersen.</span><span class="en">Ads only when you choose.</span></div>
+<span>© <span id="yr">2026</span> overfit.studio</span>
+<div class="fl"><a href="privacy.html"><span class="tr">Gizlilik</span><span class="en">Privacy</span></a><a href="mailto:studio.overfit@gmail.com">studio.overfit@gmail.com</a></div>
 </div></footer>
-<script src="rings.js?v=4"></script>
-<script src="cards.js?v=4"></script>
-<script src="screens.js?v=4"></script>
-<script src="site.js?v=4"></script>
+<script src="rings.js?v=5"></script>
+<script src="cards.js?v=5"></script>
+<script src="screens.js?v=5"></script>
+<script src="site.js?v=5"></script>
 </body></html>

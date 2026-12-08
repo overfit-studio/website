@@ -4,72 +4,72 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>predict.next — overfit.studio</title>
-<meta name="description" content="predict.next: dört modda 400 bölüm, saati yen. Four modes, 400 levels, one clock.">
+<meta name="description" content="predict.next: dört mod, 400 bölüm, saate karşı örüntü bulmacası. / Four modes, 400 levels, pattern puzzles against the clock.">
 <meta name="theme-color" content="#050b27">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="SpaceGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="preload" href="sg-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=5">
 <script>(function(){try{var l=localStorage.getItem('lang');if(!l){l=(navigator.language||'tr').toLowerCase().indexOf('tr')===0?'tr':'en'}document.documentElement.lang=l}catch(e){}})();</script>
 </head>
-<body data-p="mobile">
+<body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <nav><div class="wrap">
-<a class="logo" href="index.html">overfit<b>.</b><i>studio</i></a>
+<a class="logo" href="index.html">overfit<span>.studio</span></a>
 <div class="nav-r">
-<a class="plat on" href="index.html"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Mobile</a>
-<a class="plat " href="pc.html"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>PC</a>
-<button class="lang" id="lang" type="button" aria-label="Language">TR / EN</button>
+<div class="seg"><a href="index.html" aria-current="page"><span class="tr">Mobil</span><span class="en">Mobile</span></a><a href="pc.html">PC</a></div>
+<button class="lang" id="lang" type="button"><span class="tr" lang="en">EN</span><span class="en" lang="tr">TR</span></button>
 </div></div></nav>
 
 <main class="wrap">
-<div class="gh">
-<div><span class="badge"><span class="tr">ÇOK YAKINDA IOS VE ANDROID</span><span class="en">COMING SOON TO IOS AND ANDROID</span></span>
-<h1 style="white-space:nowrap">predict<span class="yel">.next</span><span class="caret"></span></h1>
-<p><span class="tr">Dört modda örüntüyü oku, doğru seçeneği bul. Her yanlış seçim saatin üstüne ceza saniyesi ekler. Toplam 400 bölüm, her modda 100; zorluk kolaydan uzmana kademeli artar.</span><span class="en">Read the pattern in four modes and pick the right answer. Every wrong pick adds penalty seconds to your clock. 400 levels in total, 100 per mode, ramping from easy to expert.</span></p>
-<div class="cta"><span class="btn pri off">App Store · <span class="tr">yakında</span><span class="en">soon</span></span><span class="btn off">Google Play · <span class="tr">yakında</span><span class="en">soon</span></span></div></div>
-<div><div class="deck "><div class="ph " data-shot="menu" data-alt="predict.next"></div><div class="ph " data-shot="movement" data-alt="predict.next"></div><div class="ph " data-shot="shapes" data-alt="predict.next"></div><div class="ph " data-shot="corners" data-alt="predict.next"></div><div class="ph " data-shot="numbers" data-alt="predict.next"></div><div class="ph " data-shot="results" data-alt="predict.next"></div><div class="ph " data-shot="levels" data-alt="predict.next"></div></div></div>
+<section class="ghero">
+<div>
+<h1>predict<span class="yel">.next</span><span class="caret" aria-hidden="true"></span></h1>
+<p class="lead"><span class="tr">Örüntüyü gör, sıradakini tahmin et. Her yanlış seçim saatine ceza saniyesi ekler.</span><span class="en">See the pattern, predict what comes next. Every wrong pick adds penalty seconds to your clock.</span></p>
+<p class="status"><span class="tr"><b>Yakında</b> App Store ve Google Play’de. Ücretsiz.</span><span class="en"><b>Coming soon</b> to the App Store and Google Play. Free to play.</span></p>
 </div>
+<div><div class="deck stack " role="img" aria-label="predict.next screenshots"><div class="ph " data-shot="menu" data-alt="Menü"></div><div class="ph " data-shot="movement" data-alt="Movement"></div><div class="ph " data-shot="shapes" data-alt="Shapes"></div><div class="ph " data-shot="corners" data-alt="Corners"></div><div class="ph " data-shot="numbers" data-alt="Numbers"></div><div class="ph " data-shot="results" data-alt="Results"></div><div class="ph " data-shot="levels" data-alt="Levels"></div></div></div>
+</section>
 
-<section><div class="sec-h rv"><div class="eyebrow"><span class="tr">DÖRT MOD</span><span class="en">FOUR MODES</span></div><h2><span class="tr">Farklı bir bakış, aynı saat.</span><span class="en">A different look, the same clock.</span></h2>
-<p><span class="tr">Menüdeki kartlar oyundaki gibi: her biri kendi modunu canlı oynatıyor.</span><span class="en">The same cards as the in-game menu — each one plays its mode live.</span></p></div>
-<div class="catgrid"><div class="cwrap rv" data-cat="movement"><span class="pen"><span class="tr">HATA</span><span class="en">MISS</span> +3.0s</span></div><div class="cwrap rv" data-cat="shapes"><span class="pen"><span class="tr">HATA</span><span class="en">MISS</span> +2.0s</span></div><div class="cwrap rv" data-cat="corners"><span class="pen"><span class="tr">HATA</span><span class="en">MISS</span> +2.5s</span></div><div class="cwrap rv" data-cat="numbers"><span class="pen"><span class="tr">HATA</span><span class="en">MISS</span> +2.0s</span></div></div>
-<div class="cols" style="margin-top:6px">
-<div class="glass tile rv"><h3>Movement</h3><p><span class="tr">Ters yöne dönen kadranların hepsine dokun.</span><span class="en">Tap every dial that turns the other way.</span></p></div>
-<div class="glass tile rv"><h3>Shapes</h3><p><span class="tr">Sıradaki şekil hangisi?</span><span class="en">Which shape comes next?</span></p></div>
-<div class="glass tile rv"><h3>Corners</h3><p><span class="tr">Top önce hangi köşeye çarpacak?</span><span class="en">Which corner will it hit first?</span></p></div>
-<div class="glass tile rv"><h3>Numbers</h3><p><span class="tr">Sıradaki sayı hangisi?</span><span class="en">Which number comes next?</span></p></div>
-</div></section>
+<section class="block">
+<h2><span class="tr">Dört mod, her biri farklı bir dikkat türü.</span><span class="en">Four modes, each a different kind of attention.</span></h2>
+<p><span class="tr">Bunlar oyunun menüsündeki kartların aynısı. Her kart kendi modunu oynatıyor.</span><span class="en">These are the same cards you see in the game menu, each one playing its own mode.</span></p>
+<div class="modes"><div class="mode"><div class="cwrap" data-cat="movement"></div><p class="say"><span class="tr">Ters yöne dönen kadranların hepsine dokun.</span><span class="en">Tap every dial that turns the other way.</span></p><p class="pen"><span class="tr">Yanlış seçim</span><span class="en">Wrong pick</span> <b><span class="tr">+3,0 sn</span><span class="en">+3.0 s</span></b></p></div><div class="mode"><div class="cwrap" data-cat="shapes"></div><p class="say"><span class="tr">Dizide sıradaki şekli bul.</span><span class="en">Find the next shape in the sequence.</span></p><p class="pen"><span class="tr">Yanlış seçim</span><span class="en">Wrong pick</span> <b><span class="tr">+2,0 sn</span><span class="en">+2.0 s</span></b></p></div><div class="mode"><div class="cwrap" data-cat="corners"></div><p class="say"><span class="tr">Topun ilk çarpacağı köşeyi tahmin et.</span><span class="en">Predict which corner the ball hits first.</span></p><p class="pen"><span class="tr">Yanlış seçim</span><span class="en">Wrong pick</span> <b><span class="tr">+2,5 sn</span><span class="en">+2.5 s</span></b></p></div><div class="mode"><div class="cwrap" data-cat="numbers"></div><p class="say"><span class="tr">Sayı dizisinin devamını bul.</span><span class="en">Find the next number in the series.</span></p><p class="pen"><span class="tr">Yanlış seçim</span><span class="en">Wrong pick</span> <b><span class="tr">+2,0 sn</span><span class="en">+2.0 s</span></b></p></div></div>
+</section>
 
-<section><div class="lv">
-<div class="sec-h rv" style="margin:0"><div class="eyebrow"><span class="tr">400 BÖLÜM</span><span class="en">400 LEVELS</span></div><h2><span class="tr">Her modda 100 bölüm, dört zorluk.</span><span class="en">100 levels per mode, four difficulties.</span></h2>
-<p><span class="tr">Bölümler sırayla açılır. Her modda Kolay, Orta, Zor ve Uzman kademelerinin her biri 25 bölüm; her bölümde en fazla üç yıldız, yani mod başına 300 yıldız.</span><span class="en">Levels unlock one after another. In every mode Easy, Medium, Hard and Expert hold 25 levels each, with up to three stars per level — 300 stars per mode.</span></p>
-<div class="stats"><div>4<small><span class="tr">MOD</span><span class="en">MODES</span></small></div><div>100<small><span class="tr">MOD BAŞINA BÖLÜM</span><span class="en">LEVELS PER MODE</span></small></div><div>400<small><span class="tr">TOPLAM BÖLÜM</span><span class="en">TOTAL LEVELS</span></small></div></div>
-<div class="tiers"><div class="glass tier"><b><span class="tr">KOLAY</span><span class="en">EASY</span></b><span>25 <span class="tr">bölüm / mod</span><span class="en">levels / mode</span></span></div><div class="glass tier"><b><span class="tr">ORTA</span><span class="en">MEDIUM</span></b><span>25 <span class="tr">bölüm / mod</span><span class="en">levels / mode</span></span></div><div class="glass tier"><b><span class="tr">ZOR</span><span class="en">HARD</span></b><span>25 <span class="tr">bölüm / mod</span><span class="en">levels / mode</span></span></div><div class="glass tier"><b><span class="tr">UZMAN</span><span class="en">EXPERT</span></b><span>25 <span class="tr">bölüm / mod</span><span class="en">levels / mode</span></span></div></div></div>
-<div class="flat2 rv"><div class="ph " data-shot="levels" data-alt="Levels"></div><div class="ph " data-shot="board" data-alt="Leaderboard"></div></div>
-</div></section>
+<section class="split">
+<div class="txt">
+<h2><span class="tr">Her modda 100 bölüm, toplam 400.</span><span class="en">100 levels per mode, 400 in total.</span></h2>
+<p><span class="tr">Bölümler sırayla açılır ve dört zorluk kademesine ayrılır. Her bölümden en fazla üç yıldız alırsın, yani bir modda toplanacak 300 yıldız var.</span><span class="en">Levels unlock in order and are grouped into four difficulty tiers. You can earn up to three stars per level, so each mode holds 300 stars.</span></p>
+<div class="tiers"><div><span style="color:var(--ink);font-size:17px"><i style="background:#00ffb2"></i><span class="tr">Kolay</span><span class="en">Easy</span></span><span><span class="tr">25 bölüm</span><span class="en">25 levels</span></span></div><div><span style="color:var(--ink);font-size:17px"><i style="background:#00f0ff"></i><span class="tr">Orta</span><span class="en">Medium</span></span><span><span class="tr">25 bölüm</span><span class="en">25 levels</span></span></div><div><span style="color:var(--ink);font-size:17px"><i style="background:#ffe11a"></i><span class="tr">Zor</span><span class="en">Hard</span></span><span><span class="tr">25 bölüm</span><span class="en">25 levels</span></span></div><div><span style="color:var(--ink);font-size:17px"><i style="background:#ff2bd6"></i><span class="tr">Uzman</span><span class="en">Expert</span></span><span><span class="tr">25 bölüm</span><span class="en">25 levels</span></span></div></div>
+</div>
+<div class="art"><div class="ph solo" data-shot="levels" data-alt="Levels"></div></div>
+</section>
 
-<section><div class="sec-h rv"><div class="eyebrow"><span class="tr">EKRANLAR</span><span class="en">SCREENS</span></div><h2><span class="tr">Neon, cam, hareket.</span><span class="en">Neon, glass, motion.</span></h2></div>
-<div class="shots rv"><div class="ph big" data-shot="movement" data-alt="movement"></div><div class="ph big" data-shot="shapes" data-alt="shapes"></div><div class="ph big" data-shot="corners" data-alt="corners"></div><div class="ph big" data-shot="numbers" data-alt="numbers"></div></div></section>
+<section class="split rev">
+<div class="txt">
+<h2><span class="tr">Skorun: geçen süre artı cezalar.</span><span class="en">Your score: time taken plus penalties.</span></h2>
+<p><span class="tr">Her bölümün bir hedef süresi var. Hedefin altında kalırsan üç yıldız alırsın; yanlış seçimler cezayla süreni uzatır.</span><span class="en">Every level has a target time. Finish under it for three stars; wrong picks stretch your time with penalties.</span></p>
+<div class="calc">
+<div><span><span class="tr">Geçen süre</span><span class="en">Time taken</span></span><span>06.40 s</span></div>
+<div><span><span class="tr">2 yanlış seçim (Shapes)</span><span class="en">2 wrong picks (Shapes)</span></span><span>+4.00 s</span></div>
+<div class="sum"><span><span class="tr">Skor</span><span class="en">Score</span></span><span>10.40 s</span></div>
+</div>
+</div>
+<div class="art"><div class="ph solo" data-shot="results" data-alt="Results"></div></div>
+</section>
 
-<section><div class="clock-demo">
-<div class="sec-h rv" style="margin:0"><div class="eyebrow"><span class="tr">SAAT</span><span class="en">THE CLOCK</span></div><h2><span class="tr">Adil model: süre + ceza.</span><span class="en">Fair model: time + penalty.</span></h2>
-<p><span class="tr">Skorun geçen süre artı cezalardır. Yıldızlar her bölümün PAR süresine göre verilir.</span><span class="en">Your score is elapsed time plus penalties. Stars are awarded against each level’s PAR time.</span></p></div>
-<div class="rows rv"><div class="row"><span><span class="tr">Geçen süre</span><span class="en">Elapsed</span></span><span>01.98</span></div><div class="row"><span><span class="tr">Ceza (1 yanlış)</span><span class="en">Penalty (1 wrong)</span></span><b>+2.00</b></div><div class="row"><span><span class="tr">Skor</span><span class="en">Score</span></span><span>03.97 · ★★☆</span></div></div>
-</div></section>
-
-<section><div class="glass tile rv" style="padding:36px;text-align:center"><h2 class="disp" style="font-size:34px;margin-bottom:10px"><span class="tr">Gizlilik öncelikli</span><span class="en">Privacy first</span></h2>
-<p style="color:var(--mut);max-width:560px;margin:0 auto 18px"><span class="tr">Hesap yok, anonim oyun verisi, isteğe bağlı ödüllü reklam.</span><span class="en">No account, anonymous play data, optional rewarded ads.</span></p>
-<a class="btn" href="privacy.html"><span class="tr">Gizlilik Politikası</span><span class="en">Privacy Policy</span></a></div></section>
+<p class="quiet"><span class="tr">Hesap gerekmez, oyun verisi anonimdir, reklamlar isteğe bağlıdır. Ayrıntılar </span><span class="en">No account needed, play data is anonymous and ads are optional. Details in the </span><a href="privacy.html"><span class="tr">gizlilik politikasında</span><span class="en">privacy policy</span></a>.</p>
 </main>
 
 <footer><div class="wrap">
-<div class="f-l"><span>© <span id="yr">2026</span> overfit.studio</span><a href="privacy.html"><span class="tr">Gizlilik Politikası</span><span class="en">Privacy Policy</span></a><a href="mailto:studio.overfit@gmail.com">studio.overfit@gmail.com</a></div>
-<div><span class="tr">Reklamlar yalnızca sen istersen.</span><span class="en">Ads only when you choose.</span></div>
+<span>© <span id="yr">2026</span> overfit.studio</span>
+<div class="fl"><a href="privacy.html"><span class="tr">Gizlilik</span><span class="en">Privacy</span></a><a href="mailto:studio.overfit@gmail.com">studio.overfit@gmail.com</a></div>
 </div></footer>
-<script src="rings.js?v=4"></script>
-<script src="cards.js?v=4"></script>
-<script src="screens.js?v=4"></script>
-<script src="site.js?v=4"></script>
+<script src="rings.js?v=5"></script>
+<script src="cards.js?v=5"></script>
+<script src="screens.js?v=5"></script>
+<script src="site.js?v=5"></script>
 </body></html>
