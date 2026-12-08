@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>predict.next — overfit.studio</title>
+<meta name="description" content="predict.next: dört modda örüntüyü bul, saati yen. Four modes, one clock.">
+<meta name="theme-color" content="#04141a">
+<link rel="preload" href="SpaceGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>(function(){try{var l=localStorage.getItem('lang');if(!l){l=(navigator.language||'tr').toLowerCase().indexOf('tr')===0?'tr':'en'}document.documentElement.lang=l}catch(e){}})();</script>
+</head>
+<body data-p="mobile">
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav><div class="wrap">
+<a class="logo" href="index.html">overfit<b>.</b><i>studio</i></a>
+<div class="nav-r">
+<a class="hide-m" href="index.html#games"><span class="tr">Oyunlar</span><span class="en">Games</span></a>
+<a class="hide-m" href="privacy.html"><span class="tr">Gizlilik</span><span class="en">Privacy</span></a>
+<button class="lang" id="lang" type="button" aria-label="Language">TR / EN</button>
+</div></div></nav>
+
+<main class="wrap">
+<div class="gh">
+<div><span class="badge"><span class="tr">Çok yakında iOS ve Android</span><span class="en">Coming soon to iOS and Android</span></span>
+<h1>predict<span class="grad">.next</span></h1>
+<p><span class="tr">Dört modda örüntüyü oku, doğru seçeneği bul. Her yanlış seçim saatin üstüne ceza saniyesi ekler. 36 bölüm, 15 saniyelik döngü, 120 BPM.</span><span class="en">Read the pattern in four modes and pick the right answer. Every wrong pick adds penalty seconds to your clock. 36 levels, a 15-second loop, 120 BPM.</span></p>
+<div class="cta"><span class="btn pri off"><span class="tr">App Store · yakında</span><span class="en">App Store · soon</span></span><span class="btn off"><span class="tr">Google Play · yakında</span><span class="en">Google Play · soon</span></span></div></div>
+<div class="stagewrap"><div class="fan">
+<div class="ph" data-screen="menu"></div><div class="ph" data-screen="movement"></div><div class="ph" data-screen="shapes"></div><div class="ph" data-screen="results"></div>
+</div></div>
+</div>
+<p class="mono" style="color:var(--mut);font-size:12px;margin:-6px 0 0;text-align:center"><span class="tr">Ekranlar oyunun arayüzünden yeniden çizilmiştir.</span><span class="en">Screens are redrawn from the game’s UI.</span></p>
+
+<section><div class="sec-h rv"><div class="eyebrow"><span class="tr">Dört mod</span><span class="en">Four modes</span></div><h2><span class="tr">Farklı bir bakış, aynı saat.</span><span class="en">A different look, the same clock.</span></h2></div>
+<div class="modes">
+<div class="glass mode rv"><div class="ic" data-icon="movement"></div><h3><span class="tr">Hareket</span><span class="en">Movement</span></h3><p><span class="tr">Ekranda süzülen oklardan yönü belirtilenleri say. Bazıları görünmez, hepsi kayıyor.</span><span class="en">Count the arrows heading the stated way as they drift. Some hide, all of them move.</span></p><span class="pen"><span class="tr">Hata: </span><span class="en">Miss: </span>+3.0s</span></div>
+<div class="glass mode rv"><div class="ic" data-icon="shapes"></div><h3><span class="tr">Şekiller</span><span class="en">Shapes</span></h3><p><span class="tr">Şekil dizisini sürdür; sıradaki “?” hangisi?</span><span class="en">Continue the sequence — what is the “?”.</span></p><span class="pen"><span class="tr">Hata: </span><span class="en">Miss: </span>+2.0s</span></div>
+<div class="glass mode rv"><div class="ic" data-icon="corners"></div><h3><span class="tr">Köşeler</span><span class="en">Corners</span></h3><p><span class="tr">Sekip duran nesne hangi köşeye varacak?</span><span class="en">A bouncing object — which corner will it land in?</span></p><span class="pen"><span class="tr">Hata: </span><span class="en">Miss: </span>+2.5s</span></div>
+<div class="glass mode rv"><div class="ic" data-icon="numbers"></div><h3><span class="tr">Sayılar</span><span class="en">Numbers</span></h3><p><span class="tr">Sayı dizisini ya da 3×3 matrisi çöz, eksik hücreyi bul.</span><span class="en">Solve the number sequence or 3×3 matrix; fill the missing cell.</span></p><span class="pen"><span class="tr">Hata: </span><span class="en">Miss: </span>+2.0s</span></div>
+</div></section>
+
+<section><div class="sec-h rv"><div class="eyebrow"><span class="tr">Ekran görüntüleri</span><span class="en">Screens</span></div><h2><span class="tr">Neon, cam, hareket.</span><span class="en">Neon, glass, motion.</span></h2></div>
+<div class="shots rv">
+<div class="ph big" data-screen="movement"></div><div class="ph big" data-screen="shapes"></div><div class="ph big" data-screen="corners"></div><div class="ph big" data-screen="numbers"></div>
+</div></section>
+
+<section><div class="clock-demo">
+<div class="sec-h rv" style="margin:0"><div class="eyebrow"><span class="tr">Saat</span><span class="en">The clock</span></div><h2><span class="tr">Adil model: süre + ceza.</span><span class="en">Fair model: time + penalty.</span></h2>
+<p><span class="tr">Skorun geçen süre artı cezalardır. Yıldızlar PAR değerine göre; sıralama LIGHTNING, SHARP ve STEADY.</span><span class="en">Your score is elapsed time plus penalties. Stars are set against PAR; ranks are LIGHTNING, SHARP and STEADY.</span></p></div>
+<div class="rows rv"><div class="row"><span><span class="tr">Geçen süre</span><span class="en">Elapsed</span></span><span>12.48</span></div><div class="row"><span><span class="tr">Ceza</span><span class="en">Penalty</span></span><b>+3.00</b></div><div class="row"><span><span class="tr">Skor</span><span class="en">Score</span></span><span>15.48 · ★★☆</span></div></div>
+</div></section>
+
+<section><div class="glass tile rv" style="padding:36px;text-align:center"><h2 class="disp" style="font-size:34px;margin-bottom:10px"><span class="tr">Gizlilik öncelikli</span><span class="en">Privacy first</span></h2>
+<p style="color:var(--mut);max-width:560px;margin:0 auto 18px"><span class="tr">Hesap yok, anonim oyun verisi, isteğe bağlı ödüllü reklam.</span><span class="en">No account, anonymous play data, optional rewarded ads.</span></p>
+<a class="btn" href="privacy.html"><span class="tr">Gizlilik Politikası</span><span class="en">Privacy Policy</span></a></div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="f-l"><span>© <span id="yr">2026</span> overfit.studio</span><a href="privacy.html"><span class="tr">Gizlilik Politikası</span><span class="en">Privacy Policy</span></a><a href="mailto:hello@overfit.studio">hello@overfit.studio</a></div>
+<div><span class="tr">Reklamlar yalnızca sen istersen.</span><span class="en">Ads only when you choose.</span></div>
+</div></footer>
+<script src="holo.js"></script>
+<script src="screens.js"></script>
+<script src="site.js"></script>
+</body></html>

@@ -3,155 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>predict.next</title>
-<meta name="description" content="predict.next — hızlı düşün, doğruyu seç, saate karşı yarış. Movement, Shapes, Corners ve Numbers bulmacalarıyla mobil refleks ve örüntü oyunu.">
-<meta name="theme-color" content="#000000">
-<meta property="og:title" content="predict.next">
-<meta property="og:description" content="Race the clock. Find the pattern. A mobile pattern-and-reflex puzzle game.">
-<meta property="og:type" content="website">
+<title>overfit.studio — oyun stüdyosu / game studio</title>
+<meta name="description" content="overfit.studio: dikkat, refleks ve örüntü oyunları. predict.next ve yakında Otopark.">
+<meta name="theme-color" content="#04141a">
+<link rel="preload" href="SpaceGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script>
-(function(){try{var l=localStorage.getItem('lang');if(!l){l=(navigator.language||'tr').toLowerCase().indexOf('tr')===0?'tr':'en'}document.documentElement.lang=l}catch(e){}})();
-</script>
+<script>(function(){try{var l=localStorage.getItem('lang');if(!l){l=(navigator.language||'tr').toLowerCase().indexOf('tr')===0?'tr':'en'}document.documentElement.lang=l}catch(e){}})();</script>
 </head>
-<body>
+<body data-p="mobile">
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav><div class="wrap">
+<a class="logo" href="index.html">overfit<b>.</b><i>studio</i></a>
+<div class="nav-r">
+<a class="hide-m" href="index.html#games"><span class="tr">Oyunlar</span><span class="en">Games</span></a>
+<a class="hide-m" href="privacy.html"><span class="tr">Gizlilik</span><span class="en">Privacy</span></a>
+<button class="lang" id="lang" type="button" aria-label="Language">TR / EN</button>
+</div></div></nav>
 
-<nav>
-  <div class="wrap">
-    <a class="logo" href="#top">predict<i>.next</i></a>
-    <div class="nav-r">
-      <a class="hide-s" href="#modes"><span class="tr">Modlar</span><span class="en">Modes</span></a>
-      <a class="hide-s" href="#how"><span class="tr">Nasıl oynanır</span><span class="en">How it works</span></a>
-      <a href="privacy.html"><span class="tr">Gizlilik</span><span class="en">Privacy</span></a>
-      <button class="lang" id="lang" type="button" aria-label="Language">TR / EN</button>
-    </div>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-  <div class="hero-in">
-    <p class="eyebrow rv">overfit.studio</p>
-    <h1 class="rv d1">
-      <span class="tr">Akışı<br><span class="grad">yakala.</span></span>
-      <span class="en">Find the<br><span class="grad">flow.</span></span>
-    </h1>
-    <p class="sub rv d2">
-      <span class="tr">Hızlı düşün. Doğruyu seç. Saate karşı yarış. Her bulmaca her oyunda yeniden üretilir; ezberlemek yok, sadece sen ve örüntü.</span>
-      <span class="en">Think fast. Pick right. Beat the clock. Every puzzle is generated fresh each run — no memorizing, just you and the pattern.</span>
-    </p>
-    <div class="badges rv d3">
-      <div class="badge"><div><small><span class="tr">Çok yakında</span><span class="en">Coming soon to</span></small><b>Google Play</b></div></div>
-      <div class="badge"><div><small><span class="tr">Çok yakında</span><span class="en">Coming soon to</span></small><b>App Store</b></div></div>
-    </div>
-  </div>
+<main>
+<header class="hero wrap">
+<div class="eyebrow">overfit.studio</div>
+<h1><span class="tr">Örüntüyü <span class="grad">oku.</span><br>Saati yen.</span><span class="en">Read the pattern.<br><span class="grad">Beat the clock.</span></span></h1>
+<p class="sub"><span class="tr">overfit, kısa ve keskin oyunlar yapan küçük bir stüdyo. Hesap yok, zorla reklam yok — sadece sen ve saniyeler.</span><span class="en">overfit is a small studio making short, sharp games. No accounts, no forced ads — just you and the seconds.</span></p>
+<div class="seg" data-p="mobile" role="group" aria-label="Platform">
+<span class="pill"></span>
+<button type="button" data-p="mobile" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span class="tr">Mobil</span><span class="en">Mobile</span></button>
+<button type="button" data-p="pc" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>PC</button>
+</div>
 </header>
 
-<section id="modes">
-  <div class="wrap">
-    <p class="kicker rv">
-      <span class="tr">Dört mod</span><span class="en">Four modes</span>
-    </p>
-    <h2 class="rv d1">
-      <span class="tr">Dört farklı düşünme biçimi.</span>
-      <span class="en">Four ways to think.</span>
-    </h2>
-    <p class="lead rv d2">
-      <span class="tr">Her mod beynini başka bir yerden zorlar. Hepsinde tek rakibin süre.</span>
-      <span class="en">Each mode challenges your mind differently. In all of them, your only rival is the clock.</span>
-    </p>
+<div class="wrap" id="games">
+<div class="games">
 
-    <div class="cards">
-      <article class="card rv">
-        <div class="ico" aria-hidden="true">◎</div>
-        <h3>Movement</h3>
-        <p><span class="tr">Hipnotik bir alanda hareket eden yüzlerce nesne. Tersine gidenleri bul ve say.</span><span class="en">Hundreds of objects drift in a hypnotic field. Spot the ones moving against the flow.</span></p>
-      </article>
-      <article class="card rv d1">
-        <div class="ico" aria-hidden="true">△</div>
-        <h3>Shapes</h3>
-        <p><span class="tr">Şekil dizisindeki gizli kuralı çöz ve sıradaki şekli tahmin et.</span><span class="en">Crack the hidden rule in a sequence of shapes and predict what comes next.</span></p>
-      </article>
-      <article class="card rv d2">
-        <div class="ico" aria-hidden="true">◳</div>
-        <h3>Corners</h3>
-        <p><span class="tr">Kutuda sekip duran nesne hangi köşeye varacak? Yörüngeyi kafanda çöz.</span><span class="en">A bouncing object freezes mid-flight. Which corner will it reach? Solve the path in your head.</span></p>
-      </article>
-      <article class="card rv d3">
-        <div class="ico" aria-hidden="true">∑</div>
-        <h3>Numbers</h3>
-        <p><span class="tr">Sayı örüntüleri ve 3×3 matrisler. Sıradaki sayı ne?</span><span class="en">Number patterns and 3×3 matrices. What's the next number?</span></p>
-      </article>
-    </div>
-  </div>
-</section>
+<a class="glass gcard rv" data-plat="mobile" href="predict-next.html">
+<div class="art">
+<div class="ph" data-screen="movement" style="transform:rotateY(-22deg) rotateX(8deg) rotateZ(4deg)"></div>
+<div class="ph" data-screen="results" style="transform:rotateY(-24deg) rotateX(8deg) rotateZ(4deg) translate(0,24px);margin-left:-34px"></div>
+</div>
+<div class="body"><span class="badge"><span class="tr">Çok yakında mağazalarda</span><span class="en">Coming to stores soon</span></span>
+<h3>predict<span style="color:var(--cy)">.next</span></h3>
+<p><span class="tr">Dört modda örüntüyü bul; hata yaparsan saatin cezasını yersin. 36 bölüm, her biri 15 saniyelik bir döngü.</span><span class="en">Find the pattern in four modes; every mistake costs you clock time. 36 levels, one 15-second loop each.</span></p>
+<div class="meta"><span class="chip">iOS</span><span class="chip">Android</span><span class="chip"><span class="tr">Bulmaca · Refleks</span><span class="en">Puzzle · Reflex</span></span></div></div>
+</a>
 
-<section class="band" id="how">
-  <div class="wrap center">
-    <p class="kicker rv"><span class="tr">Nasıl oynanır</span><span class="en">How it works</span></p>
-    <h2 class="rv d1">
-      <span class="tr">Süre senin skorun.</span>
-      <span class="en">Your time is your score.</span>
-    </h2>
-    <p class="lead rv d2">
-      <span class="tr">Düşük süre daha iyi. Yanlış seçim saate ceza ekler, o yüzden rastgele basmak işe yaramaz.</span>
-      <span class="en">Lower is better. A wrong pick adds a time penalty, so guessing never pays off.</span>
-    </p>
-    <div class="clock rv d2" aria-hidden="true">12.48<span class="pen">+3.0s</span></div>
+<a class="glass gcard rv" data-plat="mobile" href="otopark.html">
+<div class="art">
+<svg viewBox="0 0 400 260" width="88%" style="transform:perspective(700px) rotateX(48deg) rotateZ(-24deg);filter:drop-shadow(0 30px 24px rgba(0,0,0,.45))" aria-hidden="true">
+<rect x="10" y="10" width="380" height="240" rx="24" fill="rgba(6,28,34,.7)" stroke="rgba(160,240,255,.4)" stroke-width="3"/>
+<g stroke="rgba(160,240,255,.35)" stroke-width="3" stroke-dasharray="10 8"><path d="M70 40V120M130 40V120M190 40V120M250 40V120M310 40V120"/><path d="M70 160V230M130 160V230M190 160V230M250 160V230M310 160V230"/></g>
+<rect x="76" y="48" width="48" height="66" rx="12" fill="#ff2bd6"/><rect x="196" y="48" width="48" height="66" rx="12" fill="#ffe11a"/><rect x="256" y="166" width="48" height="58" rx="12" fill="#7a4dff"/><rect x="136" y="166" width="48" height="58" rx="12" fill="#00ffb2"/>
+<rect x="30" y="128" width="62" height="28" rx="10" fill="#00f0ff"/><path d="M104 142h50" stroke="#00f0ff" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
+</svg></div>
+<div class="body"><span class="badge"><span class="tr">Yakında</span><span class="en">Coming soon</span></span>
+<h3><span class="tr">Otopark</span><span class="en">Parking</span></h3>
+<p><span class="tr">Dar bir otoparkta arabaları doğru sırayla çıkar. Sakin, hızlı ve bağımlılık yapıcı bir zihin oyunu.</span><span class="en">Pull the cars out of a tight lot in the right order. A calm, quick, habit-forming brain game.</span></p>
+<div class="meta"><span class="chip">iOS</span><span class="chip">Android</span><span class="chip"><span class="tr">Bulmaca</span><span class="en">Puzzle</span></span></div></div>
+</a>
 
-    <div class="steps" style="text-align:left">
-      <div class="step rv"><span class="num">01</span><b><span class="tr">Bir mod seç</span><span class="en">Pick a mode</span></b><span><span class="tr">Dört moddan birini seç ve geri sayımı bekle.</span><span class="en">Choose one of four modes and wait for the countdown.</span></span></div>
-      <div class="step rv d1"><span class="num">02</span><b><span class="tr">Bulmacayı çöz</span><span class="en">Solve the puzzle</span></b><span><span class="tr">Seçeneklerden doğru olanı seç. Yanlış seçenek kilitlenir ve süreye ceza eklenir.</span><span class="en">Pick the right option. A wrong one locks and adds a penalty to your time.</span></span></div>
-      <div class="step rv d2"><span class="num">03</span><b><span class="tr">Kendini geç</span><span class="en">Beat yourself</span></b><span><span class="tr">Run bitince toplam süreni gör, en iyi süreni geliştirmek için tekrar dene.</span><span class="en">See your total time at the end and go again to improve your best.</span></span></div>
-    </div>
-  </div>
-</section>
+<div class="glass empty pc rv">
+<span class="badge"><span class="tr">PC için hazırlık</span><span class="en">PC in the works</span></span>
+<h3><span class="tr">PC oyunları yolda</span><span class="en">PC games are on the way</span></h3>
+<p><span class="tr">Şimdilik tüm oyunlarımız mobilde. PC sürümleri çıktığında burada olacak.</span><span class="en">All our games are on mobile for now. PC releases will appear here when they land.</span></p>
+<button class="btn" type="button" onclick="document.querySelector('.seg [data-p=mobile]').click()"><span class="tr">Mobil oyunlara dön</span><span class="en">Back to mobile games</span></button>
+</div>
+</div></div>
 
-<section>
-  <div class="wrap">
-    <p class="kicker rv"><span class="tr">Dürüst model</span><span class="en">Fair by design</span></p>
-    <h2 class="rv d1">
-      <span class="tr">Seni bölen reklam yok.</span>
-      <span class="en">No ads in your face.</span>
-    </h2>
-    <div class="promise">
-      <div class="pbox rv">
-        <h3><span class="tr">Zorla reklam yok</span><span class="en">No forced ads</span></h3>
-        <p><span class="tr">Banner yok, oyun arası reklam yok. İstersen ödüllü bir reklam izleyerek yeni bölümlerin kilidini açarsın.</span><span class="en">No banners, no interruptions. Watch an optional rewarded ad if you want to unlock more levels.</span></p>
-      </div>
-      <div class="pbox rv d1">
-        <h3><span class="tr">Tek seferlik tam oyun</span><span class="en">One-time full game</span></h3>
-        <p><span class="tr">İstersen bir kez öde, tüm reklam kapılarını kalıcı olarak kaldır. Abonelik yok.</span><span class="en">Pay once to remove every ad gate for good. No subscription.</span></p>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="wrap"><div class="sec-h rv"><div class="eyebrow"><span class="tr">Yaklaşımımız</span><span class="en">How we build</span></div>
+<h2><span class="tr">Kısa. Adil. Keskin.</span><span class="en">Short. Fair. Sharp.</span></h2>
+<p><span class="tr">Her oyun bir bakışta anlaşılır ve bir nefeste biter.</span><span class="en">Every game reads at a glance and ends in a breath.</span></p></div>
+<div class="cols">
+<div class="glass tile rv"><div class="num">01</div><h3><span class="tr">Hesap yok</span><span class="en">No accounts</span></h3><p><span class="tr">İsim ya da e-posta istemeyiz. Veriler anonim.</span><span class="en">No name or email. Data stays anonymous.</span></p></div>
+<div class="glass tile rv"><div class="num">02</div><h3><span class="tr">Zorla reklam yok</span><span class="en">No forced ads</span></h3><p><span class="tr">Ödüllü reklam yalnızca sen seçersen çıkar.</span><span class="en">Rewarded ads only appear if you pick them.</span></p></div>
+<div class="glass tile rv"><div class="num">03</div><h3><span class="tr">Adil zorluk</span><span class="en">Fair difficulty</span></h3><p><span class="tr">Anonim oynanış verisiyle dengeyi sürekli ayarlarız.</span><span class="en">We keep tuning balance from anonymous play data.</span></p></div>
+</div></section>
+</main>
 
-<footer>
-  <div class="wrap">
-    <div class="f-l">
-      <span>© <span id="yr">2026</span> overfit.studio</span>
-      <a href="privacy.html"><span class="tr">Gizlilik Politikası</span><span class="en">Privacy Policy</span></a>
-      <a href="mailto:hello@overfit.studio">hello@overfit.studio</a>
-    </div>
-    <span>predict.next</span>
-  </div>
-</footer>
-
-<script>
-(function(){
-  var d=document;
-  try{d.getElementById('yr').textContent=new Date().getFullYear()}catch(e){}
-  d.getElementById('lang').addEventListener('click',function(){
-    var l=d.documentElement.lang==='tr'?'en':'tr';
-    d.documentElement.lang=l;
-    try{localStorage.setItem('lang',l)}catch(e){}
-  });
-  var els=d.querySelectorAll('.rv');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
-  els.forEach(function(e){io.observe(e)});
-})();
-</script>
-</body>
-</html>
+<footer><div class="wrap">
+<div class="f-l"><span>© <span id="yr">2026</span> overfit.studio</span><a href="privacy.html"><span class="tr">Gizlilik Politikası</span><span class="en">Privacy Policy</span></a><a href="mailto:hello@overfit.studio">hello@overfit.studio</a></div>
+<div><span class="tr">Reklamlar yalnızca sen istersen.</span><span class="en">Ads only when you choose.</span></div>
+</div></footer>
+<script src="holo.js"></script>
+<script src="screens.js"></script>
+<script src="site.js"></script>
+</body></html>
